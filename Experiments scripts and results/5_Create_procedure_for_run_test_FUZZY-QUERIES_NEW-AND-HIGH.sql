@@ -95,6 +95,7 @@ BEGIN
 			  (p.column_name = 'engine_capacity' AND c.engine_capacity > p.a AND c.engine_capacity < p.d)
 		  )
           GROUP BY c.model, c.type, c.prod_year, c.engine_capacity
+          HAVING COUNT(*) = 2  -- both criteria must be satisfied (AND), as in the EAV/C and inline variants
         ) 
         WHERE FUZZY_DEGREE > 0
     ) LOOP NULL; END LOOP;
@@ -126,6 +127,7 @@ BEGIN
 			  (p.column_name = 'engine_capacity' AND c.engine_capacity > p.a AND c.engine_capacity < p.d)
 		  )
           GROUP BY c.model, c.type, c.prod_year, c.engine_capacity
+          HAVING COUNT(*) = 2  -- both criteria must be satisfied (AND), as in the EAV/C and inline variants
         ) 
         WHERE FUZZY_DEGREE > 0
     ) LOOP NULL; END LOOP;
@@ -151,6 +153,7 @@ BEGIN
               AND v.number_value >= mf.x1 AND v.number_value < mf.x2
             GROUP BY e.entity_id, e.entity_name
             HAVING COUNT(*) = 2
+               AND MIN(mf.y1 + (v.number_value - mf.x1) * (mf.y2 - mf.y1) / (mf.x2 - mf.x1)) > 0  -- exclude degree 0, as the flat variants do
         )
         -- 2. Отримуємо необхідні атрибути, щоб результат 1 в 1 збігався з FLAT
         SELECT m.entity_name AS model,
@@ -169,4 +172,4 @@ BEGIN
 
     COMMIT;
 END;
-/
+/
