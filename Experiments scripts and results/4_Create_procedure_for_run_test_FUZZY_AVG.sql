@@ -123,7 +123,7 @@ BEGIN
             WHERE attribute_id = 2
               AND lvv = 'NEW' 
               -- Кешовані межі з lvv
-              AND NUMBER_VALUE > lvv.bnd_min AND NUMBER_VALUE < lvv.bnd_max
+              AND NUMBER_VALUE >= lvv.bnd_min AND NUMBER_VALUE < lvv.bnd_max
               AND NUMBER_VALUE >= mf.x1 AND NUMBER_VALUE < mf.x2
         )
         JOIN
@@ -143,4 +143,4 @@ BEGIN
 
     COMMIT;
 END;
-/
+/

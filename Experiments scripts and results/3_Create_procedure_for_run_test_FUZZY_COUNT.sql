@@ -112,7 +112,7 @@ BEGIN
         WHERE attribute_id = 3 
           AND lvv = 'HIGH' -- Ізолюємо цільову групу 2%
           -- Використовуємо закешований Bounding Box з таблиці lvv
-          AND NUMBER_VALUE > lvv.bnd_min AND NUMBER_VALUE < lvv.bnd_max
+          AND NUMBER_VALUE >= lvv.bnd_min AND NUMBER_VALUE < lvv.bnd_max
           -- Точна перевірка по сегментах
           AND NUMBER_VALUE >= mf.x1 AND NUMBER_VALUE < mf.x2
         GROUP BY lvv
@@ -123,4 +123,4 @@ BEGIN
 
     COMMIT;
 END;
-/
+/

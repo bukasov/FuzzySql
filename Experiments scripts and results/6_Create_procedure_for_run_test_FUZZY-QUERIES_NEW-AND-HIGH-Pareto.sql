@@ -173,7 +173,7 @@ BEGIN
                 JOIN mf USING(lvv_id)
                 WHERE attribute_id = 2 
                   AND lvv = 'NEW'
-                  AND NUMBER_VALUE > lvv.bnd_min AND NUMBER_VALUE < lvv.bnd_max 
+                  AND NUMBER_VALUE >= lvv.bnd_min AND NUMBER_VALUE < lvv.bnd_max 
                   AND NUMBER_VALUE >= mf.x1 AND NUMBER_VALUE < mf.x2
               ) c1 
             INNER JOIN (
@@ -185,11 +185,11 @@ BEGIN
                 JOIN mf USING(lvv_id)
                 WHERE attribute_id = 3 
                   AND lvv = 'HIGH'
-                  AND NUMBER_VALUE > lvv.bnd_min AND NUMBER_VALUE < lvv.bnd_max 
+                  AND NUMBER_VALUE >= lvv.bnd_min AND NUMBER_VALUE < lvv.bnd_max 
                   AND NUMBER_VALUE >= mf.x1 AND NUMBER_VALUE < mf.x2
             ) c2
             USING(entity_id)
-            WHERE c1.degree > 0 AND c2.degree > 0       
+            WHERE c1.degree >= 0.3 AND c2.degree >= 0.3  -- same threshold as the flat variants       
         )
         
         SELECT e1.entity_id, e1.entity_name, e1.d1 AS YEAR_IS_NEW_DEGREE, e1.d2 AS ENGINE_CAPACITY_IS_MIDDLE_DEGREE
@@ -204,4 +204,4 @@ BEGIN
 
     COMMIT;
 END;
-/
+/
